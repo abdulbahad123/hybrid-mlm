@@ -128,7 +128,7 @@ export const Layout: React.FC<{ title?: string; children: React.ReactNode }> = (
           <span className="w-1.5 h-6 bg-white rounded-full" />
         </div>
         <Link to={homeRoute} className="text-sm font-extrabold italic text-white tracking-tight">
-          Matrix &amp; AutoPool
+          Nooryak Tech
         </Link>
       </div>
 
@@ -201,7 +201,7 @@ export const Layout: React.FC<{ title?: string; children: React.ReactNode }> = (
       <div className="p-5 text-[11px] text-slate-400 border-t border-purple-500/15 space-y-1">
         <div className="font-bold text-white">Stake On Personal</div>
         <div>© 2025 All Rights Reserved</div>
-        <div className="text-[10px] text-slate-400">Made with ❤️ by Matrix &amp; AutoPool</div>
+        <div className="text-[10px] text-slate-400">Made with ❤️ by Nooryak Tech</div>
       </div>
     </div>
   );

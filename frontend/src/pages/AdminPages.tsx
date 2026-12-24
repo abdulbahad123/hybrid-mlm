@@ -176,8 +176,8 @@ export const AdminTickets: React.FC = () => {
           data={tickets}
           columns={[
             { header: 'Ticket #', accessor: (t: any) => <span className="font-mono text-purple-300">{t.ticket_number}</span> },
-            { header: 'User', accessor: (t: any) => <span>{t.user?.username}</span> },
-            { header: 'Subject', accessor: (t: any) => <span>{t.subject}</span> },
+            { header: 'User', accessor: (t: any) => <div><div className="font-semibold text-white">{t.user?.username}</div><div className="text-[10px] text-slate-400">{t.email}</div></div> },
+            { header: 'Message / Details', accessor: (t: any) => <div className="max-w-xs"><div className="font-semibold text-purple-200 text-[11px]">{t.subject}</div><div className="text-slate-300 truncate">{t.description}</div></div> },
             {
               header: 'Status',
               accessor: (t: any) => (
@@ -191,7 +191,7 @@ export const AdminTickets: React.FC = () => {
             },
             {
               header: 'Action',
-              accessor: (t: any) => <button onClick={() => { setActive(t); setStatus(t.status); }} className="btn-cyan px-3 py-1 rounded-lg text-xs font-bold">Reply</button>,
+              accessor: (t: any) => <button onClick={() => { setActive(t); setStatus(t.status); }} className="btn-cyan px-3 py-1 rounded-lg text-xs font-bold">View / Reply</button>,
             },
           ]}
         />
@@ -199,8 +199,30 @@ export const AdminTickets: React.FC = () => {
 
       {active && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <form onSubmit={sendReply} className="hybrid-glass rounded-3xl p-6 max-w-md w-full space-y-4">
-            <div className="flex justify-between"><h3 className="text-sm font-bold text-white">Reply to {active.ticket_number}</h3><button type="button" onClick={() => setActive(null)}><X className="w-4 h-4" /></button></div>
+          <form onSubmit={sendReply} className="hybrid-glass rounded-3xl p-6 max-w-lg w-full space-y-4">
+            <div className="flex justify-between items-center">
+              <div>
+                <h3 className="text-sm font-bold text-white">{active.ticket_number} • {active.subject}</h3>
+                <p className="text-[11px] text-purple-300">From: {active.name} ({active.email})</p>
+              </div>
+              <button type="button" onClick={() => setActive(null)}><X className="w-4 h-4" /></button>
+            </div>
+
+            <div className="max-h-56 overflow-y-auto space-y-2 p-3 rounded-xl bg-black/35 border border-purple-500/20">
+              {active.messages && active.messages.length > 0 ? (
+                active.messages.map((m: any) => (
+                  <div key={m.id} className={`p-2.5 rounded-xl text-xs ${m.sender_role === 'admin' ? 'bg-purple-600/30 ml-6' : 'bg-white/10 mr-6'}`}>
+                    <div className="text-[10px] font-bold uppercase text-purple-300 mb-0.5">
+                      {m.sender_role === 'admin' ? 'Admin' : active.user?.username || 'User'}
+                    </div>
+                    <div className="text-white">{m.message}</div>
+                  </div>
+                ))
+              ) : (
+                <div className="text-xs text-slate-200">{active.description}</div>
+              )}
+            </div>
+
             <select value={status} onChange={(e) => setStatus(e.target.value)} className="w-full bg-[#110a24] border border-purple-500/30 rounded-xl px-3 py-2 text-xs text-white">
               <option value="Open">Open</option><option value="Pending">Pending</option><option value="Waiting">Waiting</option><option value="Closed">Closed</option>
             </select>

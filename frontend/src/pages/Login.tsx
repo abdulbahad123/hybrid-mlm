@@ -48,9 +48,9 @@ export const Login: React.FC = () => {
       <div className="w-full max-w-md hybrid-glass rounded-3xl p-8 space-y-6">
         <div className="text-center space-y-1.5">
           <div className="w-12 h-12 rounded-2xl hybrid-active-pill flex items-center justify-center font-black text-lg mx-auto">
-            M
+            N
           </div>
-          <h1 className="text-2xl font-extrabold text-white">Matrix &amp; AutoPool</h1>
+          <h1 className="text-2xl font-extrabold text-white">Nooryak Tech</h1>
           <p className="text-xs text-purple-200/75">Sign in to your Hybrid MLM account</p>
         </div>
 
