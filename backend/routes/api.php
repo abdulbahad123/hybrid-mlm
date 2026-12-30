@@ -52,6 +52,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/genealogy/directs', [GenealogyController::class, 'directs']);
     Route::get('/genealogy/generation', [GenealogyController::class, 'generation']);
+    Route::get('/genealogy/tree', [GenealogyController::class, 'fullTree']);
     Route::get('/genealogy/matrix', [GenealogyController::class, 'matrixTree']);
     Route::get('/genealogy/autopool', [GenealogyController::class, 'autopoolTree']);
 

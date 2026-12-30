@@ -71,6 +71,7 @@ export const Layout: React.FC<{ title?: string; children: React.ReactNode }> = (
         items: [
           { label: 'Direct', to: '/direct-users' },
           { label: 'Generation', to: '/team-users' },
+          { label: 'Genealogy Tree', to: '/genealogy-tree' },
           { label: 'ALL Autopool Tree', to: '/user/pool' },
           { label: 'Autopool Tree', to: '/user/pool-tree' },
           { label: 'Matrix Tree (2xN)', to: '/matrix-tree' },

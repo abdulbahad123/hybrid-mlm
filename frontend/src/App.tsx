@@ -14,6 +14,7 @@ import { WithdrawalPage } from './pages/WithdrawalPage';
 import { ConvertFundPage, TransferFundPage } from './pages/TransferConvertPages';
 import { HistoryPage } from './pages/HistoryPages';
 import { AutoPoolTreePage, GenealogyListPage, MatrixTreePage } from './pages/GenealogyPages';
+import { UserGenealogy } from './pages/UserGenealogy';
 import { IncomeDetailsPage } from './pages/IncomeDetailsPage';
 import { IncomeReportPage } from './pages/IncomeReportPage';
 import { SupportPage } from './pages/SupportPage';
@@ -53,6 +54,7 @@ export function App() {
 
           <Route path="/direct-users" element={<ProtectedRoute><GenealogyListPage mode="directs" /></ProtectedRoute>} />
           <Route path="/team-users" element={<ProtectedRoute><GenealogyListPage mode="generation" /></ProtectedRoute>} />
+          <Route path="/genealogy-tree" element={<ProtectedRoute><UserGenealogy /></ProtectedRoute>} />
           <Route path="/user/pool" element={<ProtectedRoute><AllAutopoolPage /></ProtectedRoute>} />
           <Route path="/user/pool-tree" element={<ProtectedRoute><AutopoolTreeZoomPage /></ProtectedRoute>} />
           <Route path="/matrix-tree" element={<ProtectedRoute><MatrixTreePage /></ProtectedRoute>} />
