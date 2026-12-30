@@ -172,5 +172,7 @@ class DatabaseSeeder extends Seeder
             ]);
             TicketMessage::create(['ticket_id' => $t->id, 'sender_id' => $demo->id, 'sender_role' => 'user', 'message' => 'Checking my Pool 1 rebirth placement and direct income.']);
         }
+
+        $this->call(DemoGenealogySeeder::class);
     }
 }
