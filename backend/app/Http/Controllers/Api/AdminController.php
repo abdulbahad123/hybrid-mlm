@@ -161,4 +161,119 @@ class AdminController extends Controller
         }
         return response()->json(['message' => 'Settings saved.', 'settings' => SystemSetting::pluck('value', 'key')]);
     }
+
+    public function genealogy(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
+        $userId = $request->query('user_id');
+
+        $root = null;
+        if ($userId) {
+            $root = User::find($userId);
+        } elseif ($search !== '') {
+            $root = User::where('uid', $search)
+                ->orWhere('username', $search)
+                ->orWhere('email', $search)
+                ->orWhere('username', 'like', "%{$search}%")
+                ->orWhere('email', 'like', "%{$search}%")
+                ->first();
+        }
+        if (!$root) {
+            $root = User::where('email', 'user@gmail.com')->first()
+                ?? User::where('role', 'user')->orderBy('id')->first()
+                ?? User::orderBy('id')->first();
+        }
+        if (!$root) {
+            return response()->json(['tree' => null, 'matrix_tree' => null, 'stats' => [], 'users_list' => []]);
+        }
+
+        $allUsers = User::select('id', 'uid', 'username', 'first_name', 'last_name', 'email', 'status', 'package_value', 'main_wallet', 'sponsor_id', 'matrix_parent_id', 'matrix_position', 'role')
+            ->orderBy('id')
+            ->get();
+
+        $bySponsor = $allUsers->groupBy('sponsor_id');
+        $byMatrix = $allUsers->groupBy('matrix_parent_id');
+        $visited = [];
+        $stats = [
+            'total_downlines' => 0,
+            'active_count' => 0,
+            'inactive_count' => 0,
+            'direct_count' => ($bySponsor->get($root->id) ?? collect())->count(),
+            'total_business' => 0.0,
+            'levels_deep' => 0,
+        ];
+
+        $buildSponsor = function (User $node, int $depth) use (&$buildSponsor, $bySponsor, &$visited, &$stats) {
+            $visited[$node->id] = true;
+            if ($depth > 0) {
+                $stats['total_downlines']++;
+                if (strtolower((string) $node->status) === 'active') {
+                    $stats['active_count']++;
+                } else {
+                    $stats['inactive_count']++;
+                }
+                $stats['total_business'] += (float) $node->package_value;
+                if ($depth > $stats['levels_deep']) {
+                    $stats['levels_deep'] = $depth;
+                }
+            }
+
+            $children = ($depth < 8)
+                ? ($bySponsor->get($node->id) ?? collect())->filter(fn ($c) => !isset($visited[$c->id]))->values()
+                : collect();
+
+            return [
+                'id' => $node->id,
+                'uid' => $node->uid,
+                'username' => $node->username,
+                'name' => trim("{$node->first_name} {$node->last_name}"),
+                'email' => $node->email,
+                'status' => $node->status,
+                'package_value' => (float) $node->package_value,
+                'main_wallet' => (float) $node->main_wallet,
+                'level' => $depth,
+                'direct_count' => ($bySponsor->get($node->id) ?? collect())->count(),
+                'children' => $children->map(fn ($c) => $buildSponsor($c, $depth + 1))->values(),
+            ];
+        };
+
+        $matrixVisited = [];
+        $buildMatrix = function (User $node, int $depth) use (&$buildMatrix, $byMatrix, &$matrixVisited) {
+            $matrixVisited[$node->id] = true;
+            $children = ($depth < 6)
+                ? ($byMatrix->get($node->id) ?? collect())->sortBy('matrix_position')->filter(fn ($c) => !isset($matrixVisited[$c->id]))->values()
+                : collect();
+
+            return [
+                'id' => $node->id,
+                'uid' => $node->uid,
+                'username' => $node->username,
+                'name' => trim("{$node->first_name} {$node->last_name}"),
+                'status' => $node->status,
+                'package_value' => (float) $node->package_value,
+                'position' => $node->matrix_position,
+                'level' => $depth,
+                'children' => $children->map(fn ($c) => $buildMatrix($c, $depth + 1))->values(),
+            ];
+        };
+
+        $tree = $buildSponsor($root, 0);
+        $matrixTree = $buildMatrix($root, 0);
+        $stats['total_business'] = round($stats['total_business'], 2);
+
+        $usersList = $allUsers->where('role', '!=', 'admin')->take(40)->map(fn ($u) => [
+            'id' => $u->id,
+            'uid' => $u->uid,
+            'username' => $u->username,
+            'email' => $u->email,
+            'name' => trim("{$u->first_name} {$u->last_name}"),
+        ])->values();
+
+        return response()->json([
+            'tree' => $tree,
+            'matrix_tree' => $matrixTree,
+            'stats' => $stats,
+            'users_list' => $usersList,
+        ]);
+    }
 }

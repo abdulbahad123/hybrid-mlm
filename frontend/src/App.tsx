@@ -18,6 +18,7 @@ import { IncomeDetailsPage } from './pages/IncomeDetailsPage';
 import { IncomeReportPage } from './pages/IncomeReportPage';
 import { SupportPage } from './pages/SupportPage';
 import { AdminOverview, AdminSettings, AdminTickets, AdminUsers, AdminWithdrawals } from './pages/AdminPages';
+import { AdminGenealogy } from './pages/AdminGenealogy';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode; adminOnly?: boolean }> = ({ children, adminOnly = false }) => {
   const { user, loading } = useAuth();
@@ -75,6 +76,7 @@ export function App() {
 
           <Route path="/admin" element={<ProtectedRoute adminOnly><AdminOverview /></ProtectedRoute>} />
           <Route path="/admin/users" element={<ProtectedRoute adminOnly><AdminUsers /></ProtectedRoute>} />
+          <Route path="/admin/genealogy" element={<ProtectedRoute adminOnly><AdminGenealogy /></ProtectedRoute>} />
           <Route path="/admin/withdrawals" element={<ProtectedRoute adminOnly><AdminWithdrawals /></ProtectedRoute>} />
           <Route path="/admin/tickets" element={<ProtectedRoute adminOnly><AdminTickets /></ProtectedRoute>} />
           <Route path="/admin/settings" element={<ProtectedRoute adminOnly><AdminSettings /></ProtectedRoute>} />

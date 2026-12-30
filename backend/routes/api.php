@@ -65,6 +65,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix('admin')->middleware('admin')->group(function () {
         Route::get('/overview', [AdminController::class, 'overview']);
+        Route::get('/genealogy', [AdminController::class, 'genealogy']);
         Route::get('/users', [AdminController::class, 'users']);
         Route::patch('/users/{id}/status', [AdminController::class, 'updateUserStatus']);
         Route::post('/users/{id}/wallet', [AdminController::class, 'adjustWallet']);

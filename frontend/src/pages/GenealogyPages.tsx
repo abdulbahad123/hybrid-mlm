@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import api from '../lib/api';
 import { Layout } from '../components/Layout';
 import { DataTable } from '../components/DataTable';
+import { ZoomableTreeCanvas } from '../components/ZoomableTreeCanvas';
 
 export const GenealogyListPage: React.FC<{ mode: 'directs' | 'generation' }> = ({ mode }) => {
   const [members, setMembers] = useState<any[]>([]);
@@ -85,17 +86,15 @@ export const MatrixTreePage: React.FC = () => {
 
   return (
     <Layout title="Matrix Tree (2xN)">
-      <div className="hybrid-glass rounded-3xl p-6 space-y-5">
-        <div>
-          <h2 className="text-base font-bold text-white">2×N Forced Matrix Placement Tree</h2>
-          <p className="text-xs text-purple-200/75">Spillover automatically fills left-to-right slots across your matrix</p>
+      <ZoomableTreeCanvas
+        title="2×N Forced Matrix Placement Tree"
+        subtitle="Spillover automatically fills left-to-right slots across your matrix — drag to pan or use Zoom / Fit"
+        minHeight={480}
+      >
+        <div className="min-w-[650px] flex justify-center py-2">
+          {tree ? <TreeNodeView node={tree} /> : <span className="text-sm text-slate-400">Loading matrix...</span>}
         </div>
-        <div className="overflow-x-auto py-4">
-          <div className="min-w-[650px] flex justify-center">
-            {tree ? <TreeNodeView node={tree} /> : <span className="text-sm text-slate-400">Loading matrix...</span>}
-          </div>
-        </div>
-      </div>
+      </ZoomableTreeCanvas>
     </Layout>
   );
 };
@@ -126,11 +125,15 @@ export const AutoPoolTreePage: React.FC = () => {
           <div className="text-xs text-purple-200">Your Total AutoPool Slots: <strong>{data?.my_entries?.length || 0}</strong></div>
         </div>
 
-        <div className="hybrid-glass rounded-3xl p-6 overflow-x-auto">
-          <div className="min-w-[650px] flex justify-center py-4">
+        <ZoomableTreeCanvas
+          title={`Global AutoPool — Pool ${poolLevel}`}
+          subtitle="Interactive AutoPool & Rebirth hierarchy"
+          minHeight={460}
+        >
+          <div className="min-w-[650px] flex justify-center py-2">
             {data?.pool_tree ? <TreeNodeView node={data.pool_tree} isPool /> : <span className="text-sm text-slate-400">No entries in Pool {poolLevel} yet.</span>}
           </div>
-        </div>
+        </ZoomableTreeCanvas>
       </div>
     </Layout>
   );

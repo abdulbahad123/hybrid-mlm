@@ -44,6 +44,7 @@ export const Layout: React.FC<{ title?: string; children: React.ReactNode }> = (
       return [
         { id: 'admin-overview', label: 'Admin Dashboard', icon: <Home className="w-4 h-4" />, to: '/admin' },
         { id: 'admin-users', label: 'Manage Users', icon: <Users className="w-4 h-4" />, to: '/admin/users' },
+        { id: 'admin-genealogy', label: 'Genealogy Tree', icon: <Users className="w-4 h-4" />, to: '/admin/genealogy' },
         { id: 'admin-withdrawals', label: 'Withdrawals', icon: <ArrowDownToLine className="w-4 h-4" />, to: '/admin/withdrawals' },
         { id: 'admin-tickets', label: 'Support Tickets', icon: <LifeBuoy className="w-4 h-4" />, to: '/admin/tickets' },
         { id: 'admin-settings', label: 'System Settings', icon: <Shield className="w-4 h-4" />, to: '/admin/settings' },
