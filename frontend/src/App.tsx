@@ -20,6 +20,7 @@ import { IncomeReportPage } from './pages/IncomeReportPage';
 import { SupportPage } from './pages/SupportPage';
 import { AdminOverview, AdminSettings, AdminTickets, AdminUsers, AdminWithdrawals } from './pages/AdminPages';
 import { AdminGenealogy } from './pages/AdminGenealogy';
+import { DemoModals } from './components/DemoModals';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode; adminOnly?: boolean }> = ({ children, adminOnly = false }) => {
   const { user, loading } = useAuth();
@@ -40,6 +41,7 @@ export function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <DemoModals />
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/admin/login" element={<AdminLogin />} />
